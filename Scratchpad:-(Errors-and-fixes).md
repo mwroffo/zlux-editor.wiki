@@ -1,5 +1,7 @@
 Here I share notes from the development process, especially errors encountered and fixes. By maintaining this carefully we can avoid duplicating work and keep the project running smoothly.
-
+***
+**Bug Description:**
 > Even after I copy org.zowe.editor.json into zlux-app-server/plugins, zlux-build/build.bat reports that `npm run build` fails in zlux-editor/webClient. I just wanted to install and develop this app, but now my desktop doesn't even appear. Help!
 
+**Fix:**
 `build.bat` is really just `ant buildAll`. zlux-editor/webClient/package.json specifies `webpack --config ./webpack.build.config.json --progress` as a build script. For me, this script was failing with 'cannot find module webpack', even though `npm i` had been run. This failure was in turn causing the entire `ant buildAll` to fail. Running `npm install webpack` was part of the fix. Next, `git pull`ing from staging under zlux-platform caused `ant buildAll` to finally succeed. On a new branch I duplicated the error by `npm uninstall webpack`, confirming that (1) the missing webpack installation and (2) zlux-platform falling behind staging, together, had caused this build failure. In a pull request I proposed adding webpack to package.json as dev-dependency.
